@@ -1,0 +1,15 @@
+[sounds]
+break = "break.wav"
+bbbbb = "绝赞叫.wav"
+
+[rules]
+[[rules.workspacev2]]
+sound = "break"
+args = ["^([1-3])$", ".*"]
+volume = 1.0
+
+[[rules.workspacev2]]
+sound = "bbbbb"
+args = ["(.*)", "osu!"]
+volume = 1.0
+
