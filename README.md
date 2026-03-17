@@ -1,32 +1,51 @@
 # Salt Noise Maker
-为hyprland事件（工作区切换、窗口切换、响铃……）添加自定义的音效
 
-## 构建与运行
-`cargo build --release`，然后运行`target/release/saltnoisemaker`  
-使用`RUST_LOG=(error|warn|info|debug|trace)`环境变量控制日志输出级别
+English | [中文](README_cn.md)
 
-## 配置
-配置文件优先级:
-- `$SALTNOISEMAKER_CONFIG_PATH`所指定的文件
-- `$XDG_CONFIG_HOME/saltnoisemaker.toml`
-- `$HOME/.config/saltnoisemaker.toml`
-> *必须存在有效的配置文件才能使程序正常运行*
-> ~这不废话吗没配置那播放什么~
-``` toml
+Add custom sound effects to Hyprland events (workspace switching, window switching, bell, etc.)
+
+## Build & Run
+
+Run:
+
+```
+cargo build --release
+```
+
+Then execute:
+
+```
+target/release/saltnoisemaker
+```
+
+Use the `RUST_LOG=(error|warn|info|debug|trace)` environment variable to control the log level.
+
+## Configuration
+
+Configuration file priority:
+
+* File specified by `$SALTNOISEMAKER_CONFIG_PATH`
+* `$XDG_CONFIG_HOME/saltnoisemaker.toml`
+* `$HOME/.config/saltnoisemaker.toml`
+
+> *A valid configuration file is required for the program to function properly*  
+> ~Well, duh—what would it even play without one?~
+
+```toml
 [sounds]
 # sound-name = "path-to-audio-file"
 break = "break.wav"
 salt = "喵喵咕噜咕噜.mp3"
 
 [rules]
-# 以hyprland事件作为键名的列表
-# 使用第一个可以匹配的规则
+# Lists keyed by Hyprland event names
+# The first matching rule will be used
 [[rules.workspacev2]]
-# 音效名字
+# Sound name
 sound = "break"
-# 对事件数据的正则表达式匹配
+# Regex matching against event data
 args = ["^([1-3])$", ".*"]
-# 音量(0.0-1.0)
+# Volume (0.0-1.0)
 volume = 0.8
 
 [[rules.workspacev2]]
@@ -35,7 +54,7 @@ args = [".*", "osu!"]
 volume = 1.0
 
 [[rules.workspacev2]]
-sounds = "break"
+sound = "break"
 args = [".*", ".*"]
 volume = 0.2
 
@@ -45,5 +64,7 @@ sound = "break"
 args = [".*"]
 volume = 1.0
 ```
-hyprland事件与数据详见[hyprland文档](https://wiki.hypr.land/IPC/#events-list)
 
+For Hyprland events and their data, see the [Hyprland documentation](https://wiki.hypr.land/IPC/#events-list).
+
+> ~Grateful acknowledgment to ChatGPT for translating this README from Chinese, as my English is still a work in progress~
